@@ -1,8 +1,5 @@
 # frozen_string_literal: true
 
-# Draft formula. Copy into github.com/joelpeckham/homebrew-ocrogram
-# and fill url/sha256 when tagging a release.
-
 class Ocrogram < Formula
   desc "Extract text from macOS screenshots into the clipboard"
   homepage "https://github.com/joelpeckham/ocrogram"
@@ -23,8 +20,8 @@ class Ocrogram < Formula
 
   def caveats
     <<~EOS
-      Run `ocrogram` once to confirm the screenshot folder and enable the login item.
-      `ocrogram start` and `ocrogram stop` manage the LaunchAgent.
+      Run `ocrogram start` to enable the login item.
+      `ocrogram stop` removes it.
     EOS
   end
 
