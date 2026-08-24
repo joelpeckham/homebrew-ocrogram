@@ -3,8 +3,8 @@
 class Ocrogram < Formula
   desc "Extract text from macOS screenshots into the clipboard"
   homepage "https://github.com/joelpeckham/ocrogram"
-  # url "https://github.com/joelpeckham/ocrogram/archive/refs/tags/v0.1.0.tar.gz"
-  # sha256 "replace-me"
+  url "https://github.com/joelpeckham/ocrogram/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "b815a185718c0f7e9a732d3e03c545a86a68ca91705a9a15b7ea48e1c98642ab"
   license "MIT"
   head "https://github.com/joelpeckham/ocrogram.git", branch: "main"
 
