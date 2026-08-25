@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 class Ocrogram < Formula
-  desc "Extract text from macOS screenshots into the clipboard"
-  homepage "https://github.com/joelpeckham/ocrogram"
+  desc "OCR macOS screenshots onto the clipboard with Apple Vision"
+  homepage "https://ocrogram.com"
   url "https://github.com/joelpeckham/ocrogram/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "b815a185718c0f7e9a732d3e03c545a86a68ca91705a9a15b7ea48e1c98642ab"
   license "MIT"
@@ -22,6 +22,7 @@ class Ocrogram < Formula
     <<~EOS
       Run `ocrogram start` to enable the login item.
       `ocrogram stop` removes it.
+      Docs: https://ocrogram.com/#install
     EOS
   end
 
