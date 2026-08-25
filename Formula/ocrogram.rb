@@ -3,19 +3,34 @@
 class Ocrogram < Formula
   desc "OCR macOS screenshots onto the clipboard with Apple Vision"
   homepage "https://ocrogram.com"
-  url "https://github.com/joelpeckham/ocrogram/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "b815a185718c0f7e9a732d3e03c545a86a68ca91705a9a15b7ea48e1c98642ab"
+  version "0.1.1"
   license "MIT"
-  head "https://github.com/joelpeckham/ocrogram.git", branch: "main"
 
-  depends_on :macos
-  depends_on "go" => :build
-  uses_from_macos "swift" => :build
+  if Hardware::CPU.arm?
+    url "https://github.com/joelpeckham/ocrogram/releases/download/v0.1.1/ocrogram-darwin-arm64.tar.gz"
+    sha256 "e071b05e45a79a7f38f98028633709f0c419a3b7bb30e0c42d0e0b3edb38166b"
+  else
+    url "https://github.com/joelpeckham/ocrogram/releases/download/v0.1.1/ocrogram-darwin-amd64.tar.gz"
+    sha256 "5af9786b2b4f45a0f4d184bda0acd4188c4bf6a429bd796188d7642a136d99e1"
+  end
+
+  head do
+    url "https://github.com/joelpeckham/ocrogram.git", branch: "main"
+    depends_on "go" => :build
+    uses_from_macos "swift" => :build
+  end
+
+  depends_on macos: :sonoma
 
   def install
-    system "make", "VERSION=#{version}"
-    bin.install "bin/ocrogram"
-    bin.install "bin/ocrogram-helper"
+    if build.head?
+      system "make", "VERSION=#{version}"
+      bin.install "bin/ocrogram"
+      bin.install "bin/ocrogram-helper"
+    else
+      bin.install "ocrogram"
+      bin.install "ocrogram-helper"
+    end
   end
 
   def caveats
